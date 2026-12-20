@@ -16,7 +16,7 @@ import {KeretaGerbong, PintuGerbong, RelKereta, SinyalKereta, KanopiStasiun, Pap
   Jembatan, Beringin, Sawah, Sungai, KebunTeh, Pantai, Dapur, Loteng, Tangga,
   JendelaTerali, CerminBesar, Lemari, Payung, Karcis, Keris, Topeng, Boneka,
   TeleponKabel, Kendi, SapuLidi, Cangkul, PilarForeground,
-  DaunPisangForeground, TiangListrik, SemakForeground, Sandal, Jemuran} from '../props/komponen';
+  DaunPisangForeground, TiangListrik, SemakForeground, Sandal, Jemuran, BayanganPanjang} from '../props/komponen';
 import {CharacterShadow, poseHandWorld, Pose} from '../rig/poses';
 import {CHARACTER_SPECS, specHeightPx, PX_PER_M} from '../characters/spec';
 import {SpecFigure, SpecPose, specHandWorld, walkPhaseFromDistance} from '../rig/rig2';
@@ -330,6 +330,8 @@ const Prop: React.FC<{p: EpisodeProp; frame: number; chars: EpisodeCharacter[];
       sepasang={bool(st.sepasang, true)} miring={num(st.miring, 0)} />;
     case 'jemuran': return <Jemuran x={x} y={y} frame={frame} s={s} flip={flip}
       wM={num(st.wM, 3.2)} kain={num(st.kain, 3)} />;
+    case 'bayangan-panjang': return <BayanganPanjang x={x} y={y} frame={frame} s={s} flip={flip}
+      panjangM={num(st.panjangM, 2.6)} />;
     default: return null;
   }
 };

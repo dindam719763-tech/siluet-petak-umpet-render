@@ -1271,3 +1271,20 @@ export const Jemuran: React.FC<XY & {wM?: number; kain?: number}> =
       })}
     </g>);
 };
+
+/* Bayangan jongkok memanjang di tanah (twist ditanam: lebih panjang
+   dari badan pemiliknya). Origin di kaki pemilik, memanjang ke kanan
+   (flip untuk kiri). panjangM = panjang bayangan meter. */
+export const BayanganPanjang: React.FC<XY & {panjangM?: number}> =
+({x, y = GROUND, s = 1, frame = 0, flip, panjangM = 2.6}) => {
+  const L = panjangM * PPM, sway = Math.sin(frame / 30 * 1.1) * 6;
+  return (
+    <g transform={wrap(x, y, s, flip)} fill="rgba(2,3,10,0.82)">
+      <path d={`M-30 6 C${L * 0.25} ${-0.34 * PPM} ${L * 0.55} ${-0.30 * PPM + sway}
+        ${L * 0.82} ${-0.16 * PPM} C${L * 0.95} ${-0.10 * PPM} ${L} -6 ${L} 4
+        C${L * 0.6} 22 ${L * 0.25} 24 -30 14 Z`} />
+      <circle cx={L * 0.86} cy={-0.20 * PPM + sway} r={0.13 * PPM} />
+      <path d={`M${L * 0.55} ${-0.24 * PPM} C${L * 0.72} ${-0.10 * PPM} ${L * 0.88} 0 ${L * 1.02} 8
+        L${L * 0.9} 16 C${L * 0.74} 8 ${L * 0.6} ${-0.06 * PPM} ${L * 0.48} ${-0.14 * PPM} Z`} />
+    </g>);
+};

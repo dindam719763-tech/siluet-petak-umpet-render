@@ -227,11 +227,20 @@
     {
      "id": "sandal",
      "x": 520,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
+     }
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 600,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
      }
     }
    ],
@@ -278,11 +287,20 @@
     {
      "id": "sandal",
      "x": 520,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
+     }
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 600,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
      }
     }
    ],
@@ -340,8 +358,8 @@
     {
      "id": "sandal",
      "x": 520,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -355,6 +373,15 @@
      "state": {
       "wM": 3.0,
       "kain": 3
+     }
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 600,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
      }
     }
    ],
@@ -401,11 +428,20 @@
     {
      "id": "sandal",
      "x": 520,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
+     }
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 600,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
      }
     }
    ],
@@ -452,11 +488,20 @@
     {
      "id": "sandal",
      "x": 520,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
+     }
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 600,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
      }
     }
    ],
@@ -503,11 +548,20 @@
     {
      "id": "sandal",
      "x": 520,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
+     }
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 600,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
      }
     }
    ],
@@ -554,11 +608,20 @@
     {
      "id": "sandal",
      "x": 520,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
+     }
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 600,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
      }
     }
    ],
@@ -616,8 +679,8 @@
     {
      "id": "sandal",
      "x": 540,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -629,6 +692,15 @@
      "s": 0.95,
      "attach": "tangan-dekat",
      "attachTo": 1
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 620,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
+     }
     }
    ],
    "threats": [],
@@ -682,8 +754,8 @@
     {
      "id": "sandal",
      "x": 540,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -695,6 +767,15 @@
      "s": 0.95,
      "attach": "tangan-dekat",
      "attachTo": 1
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 620,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
+     }
     }
    ],
    "threats": [],
@@ -748,8 +829,8 @@
     {
      "id": "sandal",
      "x": 540,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -761,6 +842,15 @@
      "s": 0.95,
      "attach": "tangan-dekat",
      "attachTo": 1
+    },
+    {
+     "id": "bayangan-panjang",
+     "x": 620,
+     "y": 1618,
+     "s": 1.0,
+     "state": {
+      "panjangM": 2.4
+     }
     }
    ],
    "threats": [],
@@ -826,8 +916,8 @@
     {
      "id": "sandal",
      "x": 560,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -904,8 +994,8 @@
     {
      "id": "sandal",
      "x": 560,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -983,8 +1073,8 @@
     {
      "id": "sandal",
      "x": 560,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -1060,8 +1150,8 @@
     {
      "id": "sandal",
      "x": 560,
-     "y": 1628,
-     "s": 1.7,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -1110,9 +1200,9 @@
     },
     {
      "spec": "laras",
-     "x": 900,
+     "x": 830,
      "y": 1620,
-     "cameraScale": 1.0,
+     "cameraScale": 1.24,
      "pose": "berdiri",
      "shadow": "hilang",
      "specAction": "jongkok",
@@ -1122,9 +1212,9 @@
    "props": [
     {
      "id": "rumah-kampung",
-     "x": 250,
+     "x": 340,
      "y": 1620,
-     "s": 0.46,
+     "s": 0.42,
      "state": {
       "wM": 4.6,
       "lit": true,
@@ -1144,9 +1234,9 @@
     },
     {
      "id": "sandal",
-     "x": 820,
-     "y": 1628,
-     "s": 1.7,
+     "x": 720,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
@@ -1185,9 +1275,9 @@
     },
     {
      "spec": "laras",
-     "x": 900,
+     "x": 830,
      "y": 1620,
-     "cameraScale": 1.0,
+     "cameraScale": 1.24,
      "pose": "berdiri",
      "shadow": "hilang",
      "specAction": "jongkok",
@@ -1197,9 +1287,9 @@
    "props": [
     {
      "id": "rumah-kampung",
-     "x": 250,
+     "x": 340,
      "y": 1620,
-     "s": 0.46,
+     "s": 0.42,
      "state": {
       "wM": 4.6,
       "lit": true,
@@ -1219,9 +1309,9 @@
     },
     {
      "id": "sandal",
-     "x": 820,
-     "y": 1628,
-     "s": 1.7,
+     "x": 720,
+     "y": 1588,
+     "s": 2.5,
      "state": {
       "sepasang": true,
       "miring": 14
