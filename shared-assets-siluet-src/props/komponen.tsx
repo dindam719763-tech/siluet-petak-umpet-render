@@ -1227,11 +1227,11 @@ export const Sandal: React.FC<XY & {sepasang?: boolean; miring?: number}> =
 ({x, y = GROUND, s = 1, flip, sepasang = true, miring = 0}) => {
   const one = (dx: number, rot: number) => (
     <g transform={`translate(${dx} 0) rotate(${rot})`}>
-      <ellipse cx="0" cy="-0.035 * PPM" rx={0.145 * PPM} ry={0.038 * PPM} fill="#2a3160" />
-      <ellipse cx="0" cy="-0.045 * PPM" rx={0.145 * PPM} ry={0.034 * PPM} fill="#39406e" />
+      <ellipse cx="0" cy="-0.035 * PPM" rx={0.145 * PPM} ry={0.038 * PPM} fill="#161c3a" />
+      <ellipse cx="0" cy="-0.045 * PPM" rx={0.145 * PPM} ry={0.034 * PPM} fill="#232a52" />
       <path d={`M${-0.1 * PPM} ${-0.05 * PPM} Q0 ${-0.16 * PPM} ${0.1 * PPM} ${-0.05 * PPM}`}
-        stroke="#7d86c4" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d={`M0 ${-0.115 * PPM} V${-0.05 * PPM}`} stroke="#7d86c4" strokeWidth="8" strokeLinecap="round" />
+        stroke="#525d99" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path d={`M0 ${-0.115 * PPM} V${-0.05 * PPM}`} stroke="#525d99" strokeWidth="5" strokeLinecap="round" />
     </g>);
   return (
     <g transform={wrap(x, y, s, flip)}>
@@ -1279,7 +1279,7 @@ export const BayanganPanjang: React.FC<XY & {panjangM?: number}> =
 ({x, y = GROUND, s = 1, frame = 0, flip, panjangM = 2.6}) => {
   const L = panjangM * PPM, sway = Math.sin(frame / 30 * 1.1) * 6;
   return (
-    <g transform={wrap(x, y, s, flip)} fill="rgba(2,3,10,0.82)">
+    <g transform={wrap(x, y, s, flip)} fill="rgba(2,3,10,0.88)" stroke="rgba(255,202,122,0.35)" strokeWidth="4">
       <path d={`M-30 6 C${L * 0.25} ${-0.34 * PPM} ${L * 0.55} ${-0.30 * PPM + sway}
         ${L * 0.82} ${-0.16 * PPM} C${L * 0.95} ${-0.10 * PPM} ${L} -6 ${L} 4
         C${L * 0.6} 22 ${L * 0.25} 24 -30 14 Z`} />
