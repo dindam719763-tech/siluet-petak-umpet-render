@@ -7,10 +7,12 @@
  "scenes": [
   {
    "background": "kebun-pohon",
-   "camera": "kamera-masuk",
+   "camera": "push-in",
    "cameraOptions": {
     "focusX": 50,
-    "focusY": 66
+    "focusY": 66,
+    "fromScale": 1.0,
+    "toScale": 1.22
    },
    "bgOptions": {
     "waktu": "magrib",
@@ -25,12 +27,10 @@
      "x": 200,
      "y": 1620,
      "cameraScale": 1.28,
-     "pose": "jalan",
-     "specAction": "jongkok",
-     "actionFrom": "lari",
-     "actionBlend": 0,
-     "actionBlendEnd": 1,
-     "xEnd": 560
+     "pose": "berdiri",
+     "specAction": "menoleh-belakang",
+     "progressFrom": 0.35,
+     "progressTo": 0.62
     }
    ],
    "props": [
@@ -45,14 +45,16 @@
     }
    ],
    "threats": [],
-   "durationSec": 14.442
+   "durationSec": 9.468
   },
   {
    "background": "kebun-pohon",
    "camera": "push-in",
    "cameraOptions": {
     "focusX": 50,
-    "focusY": 66
+    "focusY": 66,
+    "fromScale": 1.22,
+    "toScale": 1.3
    },
    "bgOptions": {
     "waktu": "magrib",
@@ -64,20 +66,107 @@
    "characters": [
     {
      "spec": "laras",
-     "x": 600,
+     "x": 160,
      "y": 1620,
      "cameraScale": 1.28,
      "pose": "berdiri",
      "specAction": "jongkok",
-     "flip": true
+     "actionFrom": "lari",
+     "moveFrom": 0.02,
+     "moveTo": 0.2,
+     "blendFrom": 0.2,
+     "blendTo": 0.36,
+     "xEnd": 590
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 4.974
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.3,
+    "toScale": 1.38
+   },
+   "bgOptions": {
+    "waktu": "magrib",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 590,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "jongkok"
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 6.854
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.38,
+    "toScale": 1.3
+   },
+   "bgOptions": {
+    "waktu": "magrib",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 590,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "jongkok"
     },
     {
      "spec": "pak-darma",
-     "x": 140,
+     "x": -40,
      "y": 1620,
      "cameraScale": 1.28,
-     "pose": "jalan",
+     "pose": "berdiri",
      "specAction": "jalan",
+     "moveFrom": 0.0,
+     "moveTo": 0.38,
      "xEnd": 330
     }
    ],
@@ -100,14 +189,71 @@
     }
    ],
    "threats": [],
-   "durationSec": 15.387
+   "durationSec": 3.339
   },
   {
    "background": "kebun-pohon",
    "camera": "push-in",
    "cameraOptions": {
     "focusX": 50,
-    "focusY": 66
+    "focusY": 66,
+    "fromScale": 1.3,
+    "toScale": 1.36
+   },
+   "bgOptions": {
+    "waktu": "magrib",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 590,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "jongkok"
+    },
+    {
+     "spec": "pak-darma",
+     "x": 330,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "diam-bernapas"
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    }
+   ],
+   "threats": [],
+   "durationSec": 5.194
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.36,
+    "toScale": 1.3
    },
    "bgOptions": {
     "waktu": "malam",
@@ -119,15 +265,72 @@
    "characters": [
     {
      "spec": "laras",
-     "x": 600,
+     "x": 590,
      "y": 1620,
      "cameraScale": 1.28,
      "pose": "berdiri",
-     "specAction": "jinjit",
-     "actionFrom": "jongkok",
-     "actionBlend": 0,
-     "actionBlendEnd": 1,
-     "flip": true
+     "specAction": "jongkok"
+    },
+    {
+     "spec": "pak-darma",
+     "x": 330,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "jalan",
+     "flip": true,
+     "moveFrom": 0.1,
+     "moveTo": 0.44,
+     "xEnd": -60
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    }
+   ],
+   "threats": [],
+   "durationSec": 5.232
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.3,
+    "toScale": 1.34
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 590,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "berdiri-dari-jongkok",
+     "progressFrom": 0.16,
+     "progressTo": 0.89
     }
    ],
    "props": [
@@ -142,14 +345,16 @@
     }
    ],
    "threats": [],
-   "durationSec": 9.623
+   "durationSec": 2.239
   },
   {
    "background": "kebun-pohon",
-   "camera": "kamera-keluar",
+   "camera": "push-in",
    "cameraOptions": {
     "focusX": 50,
-    "focusY": 66
+    "focusY": 66,
+    "fromScale": 1.34,
+    "toScale": 1.3
    },
    "bgOptions": {
     "waktu": "malam",
@@ -161,21 +366,107 @@
    "characters": [
     {
      "spec": "laras",
-     "x": 560,
+     "x": 590,
      "y": 1620,
      "cameraScale": 1.28,
-     "pose": "jalan",
+     "pose": "berdiri",
+     "specAction": "menoleh-belakang",
+     "progressFrom": 0.1,
+     "progressTo": 0.6
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 2.152
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.3,
+    "toScale": 1.14
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 590,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
      "specAction": "jalan",
      "flip": true,
+     "moveFrom": 0.05,
+     "moveTo": 0.37,
      "xEnd": 300
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 5.204
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.14,
+    "toScale": 1.24
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 300,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "menoleh-kanan",
+     "progressFrom": 0.05,
+     "progressTo": 0.4
     },
     {
      "spec": "laras",
-     "x": 705,
+     "x": 640,
      "y": 1620,
      "cameraScale": 1.28,
-     "shadow": "hilang",
      "pose": "berdiri",
+     "shadow": "hilang",
      "specAction": "jongkok",
      "flip": true
     }
@@ -192,14 +483,16 @@
     }
    ],
    "threats": [],
-   "durationSec": 10.419
+   "durationSec": 5.215
   },
   {
    "background": "kebun-pohon",
    "camera": "push-in",
    "cameraOptions": {
     "focusX": 50,
-    "focusY": 66
+    "focusY": 66,
+    "fromScale": 1.24,
+    "toScale": 1.3
    },
    "bgOptions": {
     "waktu": "malam",
@@ -215,15 +508,18 @@
      "y": 1620,
      "cameraScale": 1.28,
      "pose": "berdiri",
-     "specAction": "menoleh-kanan"
+     "specAction": "menoleh-kanan",
+     "actionProgress": 1
     },
     {
      "spec": "pak-darma",
      "x": 560,
      "y": 1620,
      "cameraScale": 1.28,
-     "pose": "memanggil",
-     "specAction": "melambai"
+     "pose": "berdiri",
+     "specAction": "angkat-lampu",
+     "progressFrom": 0.1,
+     "progressTo": 0.55
     }
    ],
    "props": [
@@ -245,14 +541,73 @@
     }
    ],
    "threats": [],
-   "durationSec": 7.843
+   "durationSec": 3.995
   },
   {
    "background": "kebun-pohon",
    "camera": "push-in",
    "cameraOptions": {
     "focusX": 50,
-    "focusY": 66
+    "focusY": 66,
+    "fromScale": 1.3,
+    "toScale": 1.34
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 300,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "menoleh-kanan",
+     "actionProgress": 1
+    },
+    {
+     "spec": "pak-darma",
+     "x": 560,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "angkat-lampu",
+     "actionProgress": 1
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 840,
+     "y": 1620,
+     "s": 0.6,
+     "state": {
+      "hM": 7.2
+     }
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    }
+   ],
+   "threats": [],
+   "durationSec": 3.848
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.34,
+    "toScale": 1.28
    },
    "bgOptions": {
     "waktu": "malam",
@@ -269,6 +624,10 @@
      "cameraScale": 1.28,
      "pose": "berdiri",
      "specAction": "terkejut-mundur",
+     "moveFrom": 0.3,
+     "moveTo": 0.55,
+     "progressFrom": 0.3,
+     "progressTo": 0.55,
      "xEnd": 260
     },
     {
@@ -276,13 +635,12 @@
      "x": 660,
      "y": 1620,
      "cameraScale": 1.28,
-     "shadow": "hilang",
      "pose": "berdiri",
-     "specAction": "berdiri-dari-duduk",
-     "actionFrom": "jongkok",
-     "actionBlend": 0.45,
-     "actionBlendEnd": 1,
-     "flip": true
+     "shadow": "hilang",
+     "specAction": "berdiri-dari-jongkok",
+     "flip": true,
+     "progressFrom": 0.12,
+     "progressTo": 0.48
     }
    ],
    "props": [
@@ -301,10 +659,12 @@
   },
   {
    "background": "kebun-pohon",
-   "camera": "tracking",
+   "camera": "push-in",
    "cameraOptions": {
     "focusX": 50,
-    "focusY": 66
+    "focusY": 66,
+    "fromScale": 1.28,
+    "toScale": 1.16
    },
    "bgOptions": {
     "waktu": "malam",
@@ -316,21 +676,23 @@
    "characters": [
     {
      "spec": "laras",
-     "x": 700,
+     "x": 820,
      "y": 1620,
      "cameraScale": 1.28,
-     "pose": "jalan",
+     "pose": "berdiri",
      "specAction": "lari",
      "flip": true,
-     "xEnd": 330
+     "moveFrom": 0.0,
+     "moveTo": 0.24,
+     "xEnd": 340
     },
     {
      "spec": "laras",
-     "x": 880,
+     "x": 920,
      "y": 1620,
      "cameraScale": 1.0,
-     "shadow": "hilang",
      "pose": "berdiri",
+     "shadow": "hilang",
      "specAction": "jongkok",
      "flip": true
     }
@@ -360,7 +722,71 @@
     }
    ],
    "threats": [],
-   "durationSec": 15.37
+   "durationSec": 4.902
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66,
+    "fromScale": 1.16,
+    "toScale": 1.08
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 340,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "diam-bernapas",
+     "flip": true
+    },
+    {
+     "spec": "laras",
+     "x": 920,
+     "y": 1620,
+     "cameraScale": 1.0,
+     "pose": "berdiri",
+     "shadow": "hilang",
+     "specAction": "jongkok",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "rumah-kampung",
+     "x": 270,
+     "y": 1620,
+     "s": 0.52,
+     "state": {
+      "wM": 5.2,
+      "lit": true,
+      "atap": "limasan",
+      "dinding": "papan",
+      "panggung": 0.9
+     }
+    },
+    {
+     "id": "beringin",
+     "x": 900,
+     "y": 1620,
+     "s": 0.5,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 10.468
   }
  ],
  "subtitles": [

@@ -200,7 +200,7 @@ const ActionSheet: React.FC<{from: number; to: number}> = ({from, to}) => {
 };
 export const KatalogActionA: React.FC = () => <ActionSheet from={0} to={12} />;
 export const KatalogActionB: React.FC = () => <ActionSheet from={12} to={24} />;
-export const KatalogActionC: React.FC = () => <ActionSheet from={24} to={37} />;
+export const KatalogActionC: React.FC = () => <ActionSheet from={24} to={40} />;
 
 /* Crop kaki+tangan action kunci (zoom) */
 export const CropKakiTangan: React.FC = () => {
@@ -231,7 +231,7 @@ const CLIP_SEQ: {a: SpecAction; dur: number}[] = [
   {a: 'jalan', dur: 75}, {a: 'berhenti-mendadak', dur: 45},
   {a: 'menoleh-belakang', dur: 45}, {a: 'meraih', dur: 45},
   {a: 'menggenggam', dur: 40}, {a: 'jongkok', dur: 45},
-  {a: 'berdiri-dari-duduk', dur: 50}, {a: 'lari', dur: 75},
+  {a: 'berdiri-dari-jongkok', dur: 40}, {a: 'lari', dur: 75},
 ];
 export const CLIP_ACTION_FRAMES = CLIP_SEQ.reduce((n, s) => n + s.dur, 0);
 export const ClipUjiAction: React.FC = () => {

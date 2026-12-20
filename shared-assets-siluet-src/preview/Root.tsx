@@ -64,7 +64,7 @@ export const PreviewRoot: React.FC = () => (
     <Composition id="KatalogActionB" component={KatalogActionB}
       durationInFrames={30} fps={30} width={2400} height={2480} />
     <Composition id="KatalogActionC" component={KatalogActionC}
-      durationInFrames={30} fps={30} width={2400} height={3100} />
+      durationInFrames={30} fps={30} width={2400} height={3400} />
     <Composition id="CropKakiTangan" component={CropKakiTangan}
       durationInFrames={30} fps={30} width={2400} height={1240} />
     <Composition id="ClipUjiAction" component={ClipUjiAction}

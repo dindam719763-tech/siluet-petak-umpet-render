@@ -77,6 +77,17 @@ export interface EpisodeCharacter {
       menyeret-kaki/terkejut-mundur/merangkak/naik-tangga/melayang). */
   yEnd?: number; cameraScaleEnd?: number; actionBlendEnd?: number;
   actionProgressFrom?: number; actionProgressTo?: number;
+  /** JENDELA WAKTU AKSI (kritik Paduka 2026-12-20: gerakan slow motion +
+      tidak sinkron narasi): moveFrom/moveTo = jendela progres scene tempat
+      travel x->xEnd terjadi; blendFrom/blendTo = jendela transisi
+      actionFrom->specAction; progressFrom/progressTo = jendela progres
+      action satu-kali 0->1. Aksi manusiawi selesai dalam durasi wajar
+      (lari/jongkok/berdiri ~0,6-1,6 dtk) pada detik narasinya menyebut,
+      sesudahnya tokoh hidup kecil (napas), BUKAN direntangkan sepanjang
+      scene. Tanpa field ini perilaku lama persis (backward compatible). */
+  moveFrom?: number; moveTo?: number;
+  blendFrom?: number; blendTo?: number;
+  progressFrom?: number; progressTo?: number;
   lean?: number;
 }
 export interface EpisodeProp {

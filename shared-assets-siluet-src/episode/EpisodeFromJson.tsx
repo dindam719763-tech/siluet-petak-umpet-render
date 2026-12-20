@@ -46,6 +46,41 @@ export const moveProg = (progress: number, from = 0, to = 1,
 };
 const lerpN = (a: number, b: number | undefined, p: number) =>
   b === undefined ? a : a + (b - a) * p;
+/** progres action tokoh: jendela progressFrom/progressTo menang atas rentang lama */
+const actionProgOf = (c: EpisodeCharacter, prog: number) =>
+  c.progressFrom !== undefined || c.progressTo !== undefined
+    ? moveProg(prog, c.progressFrom ?? 0, c.progressTo ?? 1, 'inout')
+    : c.actionProgressFrom !== undefined || c.actionProgressTo !== undefined
+      ? lerpN(c.actionProgressFrom ?? 0, c.actionProgressTo ?? 1, prog)
+      : c.actionProgress ?? prog;
+/** blend transisi tokoh: jendela blendFrom/blendTo menang atas rentang lama */
+const LOCOMOTION = ['jalan', 'lari', 'jinjit', 'menyeret-kaki',
+  'terkejut-mundur', 'merangkak', 'naik-tangga', 'melayang'];
+/** Tokoh lokomosi dengan jendela travel: sebelum berangkat & sesudah tiba
+    ia diam-bernapas (blend 0,35 dtk), bukan membeku di pose langkah dan
+    bukan berjalan slow-motion sepanjang scene. Hanya bila episode tidak
+    menentukan actionFrom sendiri. */
+const effectiveAction = (c: EpisodeCharacter, prog: number, sceneDurSec: number):
+  {action?: string; actionFrom?: string; blend?: number} => {
+  const base = {action: c.specAction, actionFrom: c.actionFrom,
+    blend: actionBlendOf(c, prog)};
+  if (!c.specAction || !LOCOMOTION.includes(c.specAction) || c.actionFrom
+      || (c.moveFrom === undefined && c.moveTo === undefined)) return base;
+  const from = c.moveFrom ?? 0, to = c.moveTo ?? 1;
+  const bw = Math.min(0.2, 0.35 / Math.max(0.1, sceneDurSec));
+  if (prog < from) return {action: 'diam-bernapas'};
+  if (prog < from + bw) return {action: c.specAction,
+    actionFrom: 'diam-bernapas', blend: (prog - from) / bw};
+  if (prog <= to) return {action: c.specAction};
+  if (prog < to + bw) return {action: 'diam-bernapas',
+    actionFrom: c.specAction, blend: (prog - to) / bw};
+  return {action: 'diam-bernapas'};
+};
+const actionBlendOf = (c: EpisodeCharacter, prog: number) =>
+  c.blendFrom !== undefined || c.blendTo !== undefined
+    ? moveProg(prog, c.blendFrom ?? 0, c.blendTo ?? 1, 'inout')
+    : c.actionBlend === undefined && c.actionBlendEnd === undefined
+      ? undefined : lerpN(c.actionBlend ?? 0, c.actionBlendEnd, prog);
 
 const num = (v: unknown, d: number) => (typeof v === 'number' ? v : d);
 const str = <T extends string>(v: unknown, d: T): T => (typeof v === 'string' ? v as T : d);
@@ -108,10 +143,8 @@ const Prop: React.FC<{p: EpisodeProp; frame: number; chars: EpisodeCharacter[];
              cameraScale: charScales?.[p.attachTo ?? 0] ?? c.cameraScale ?? 1,
              flip: c.flip ?? (c.xEnd !== undefined && c.xEnd < c.x),
              walkPhase: travels?.[p.attachTo ?? 0]?.walkPhase ?? 0, frame,
-             action: c.specAction ? {action: c.specAction as never,
-               progress: c.actionProgressFrom !== undefined || c.actionProgressTo !== undefined
-                 ? lerpN(c.actionProgressFrom ?? 0, c.actionProgressTo ?? 1, progress)
-                 : c.actionProgress ?? progress,
+             action: c.specAction ? {action: (effectiveAction(c, progress, 5).action ?? c.specAction) as never,
+               progress: actionProgOf(c, progress),
                phase: travels?.[p.attachTo ?? 0]?.walkPhase ?? 0,
                amplitude: c.amplitude} : undefined})
         : poseHandWorld(poseOf(c), which,
@@ -302,15 +335,18 @@ const Prop: React.FC<{p: EpisodeProp; frame: number; chars: EpisodeCharacter[];
    Rig: stride lokal 150, stance 0,58 siklus -> jarak per radian fase
    = 150*skala/(0,58*2pi) px, sehingga telapak menapak diam di dunia. */
 export const charTravel = (c: EpisodeCharacter, progress: number) => {
-  const p = Math.max(0, Math.min(1, progress));
+  const p = c.moveFrom !== undefined || c.moveTo !== undefined
+    ? moveProg(progress, c.moveFrom ?? 0, c.moveTo ?? 1, 'inout')
+    : Math.max(0, Math.min(1, progress));
   const eased = p * p * (3 - 2 * p) * 0.35 + p * 0.65; // mostly constant, soft ends
   if (c.spec && CHARACTER_SPECS[c.spec]) {
     // rig berspek: fase langkah dari jarak tempuh meter (telapak menapak);
     // xEnd juga menggerakkan specAction lokomosi (lari/jinjit/dll).
-    const locomotion = ['jalan', 'lari', 'jinjit', 'menyeret-kaki',
-      'terkejut-mundur', 'merangkak', 'naik-tangga', 'melayang']
-      .includes(c.specAction ?? '');
-    const walking = isSpecWalking(c) || locomotion;
+    const locomotion = LOCOMOTION.includes(c.specAction ?? '')
+      || LOCOMOTION.includes(c.actionFrom ?? '');
+    // xEnd selalu berarti berpindah (mis. lari -> jongkok: travel saat
+    // blend belum mulai, specAction akhir bukan lokomosi)
+    const walking = isSpecWalking(c) || locomotion || c.xEnd !== undefined;
     if (!walking || c.xEnd === undefined || c.xEnd === c.x)
       return {x: c.x, walkPhase: walking ? progress * 20 : 0, walking};
     const dist = (c.xEnd - c.x) * eased;
@@ -372,6 +408,7 @@ export const EpisodeFromJson: React.FC<{episode: EpisodeJson}> = ({episode}) => 
                 // tokoh berspek verdict 0 Paduka 2026-12-19: tinggi dari spek,
                 // hanya cameraScale seragam; flip eksplisit menang, selain itu
                 // arah jalan x->xEnd menentukan hadap.
+                const eff = effectiveAction(c, prog, scene.durationSec);
                 return (
                   <SpecFigure key={`c${j}`} spec={CHARACTER_SPECS[c.spec]}
                     x={charXs[j]} groundY={charYs[j]}
@@ -379,14 +416,11 @@ export const EpisodeFromJson: React.FC<{episode: EpisodeJson}> = ({episode}) => 
                     flip={c.flip ?? (c.xEnd !== undefined && c.xEnd < c.x)}
                     pose={isSpecWalking(c) && specPoseOf(c) === 'bawa' ? 'jalan' : specPoseOf(c)}
                     walkPhase={travels[j].walkPhase} frame={frame}
-                    action={c.specAction as never}
-                    actionProgress={c.actionProgressFrom !== undefined || c.actionProgressTo !== undefined
-                      ? lerpN(c.actionProgressFrom ?? 0, c.actionProgressTo ?? 1, prog)
-                      : c.actionProgress ?? prog}
+                    action={eff.action as never}
+                    actionProgress={actionProgOf(c, prog)}
                     amplitude={c.amplitude}
-                    actionFrom={c.actionFrom as never}
-                    actionBlend={c.actionBlend === undefined && c.actionBlendEnd === undefined
-                      ? undefined : lerpN(c.actionBlend ?? 0, c.actionBlendEnd, prog)} />
+                    actionFrom={eff.actionFrom as never}
+                    actionBlend={eff.blend} />
                 );
               }
               const pose = poseOf(c);

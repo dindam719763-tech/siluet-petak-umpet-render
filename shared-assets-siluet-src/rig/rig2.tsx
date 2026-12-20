@@ -45,9 +45,9 @@ const POSE_ANGLES: Record<Exclude<SpecPose, 'jalan'>, PoseAngles> = {
    amplitude = pengali besar gerakan. Transisi: actionFrom+actionBlend. */
 export type SpecAction =
   | 'jalan' | 'lari' | 'berhenti-mendadak' | 'duduk' | 'berdiri-dari-duduk'
-  | 'jongkok' | 'menoleh-kiri' | 'menoleh-kanan' | 'menoleh-belakang'
+  | 'jongkok' | 'berdiri-dari-jongkok' | 'menoleh-kiri' | 'menoleh-kanan' | 'menoleh-belakang'
   | 'mendongak' | 'menunduk' | 'meraih' | 'menggenggam' | 'melepas'
-  | 'menunjuk' | 'melambai' | 'berdoa' | 'membungkuk-hormat' | 'jatuh'
+  | 'menunjuk' | 'melambai' | 'angkat-lampu' | 'diam-bernapas' | 'berdoa' | 'membungkuk-hormat' | 'jatuh'
   | 'merangkak' | 'naik-tangga' | 'membuka-pintu' | 'menutup-pintu'
   | 'menggendong' | 'mengendarai-motor' | 'mengayuh-sepeda' | 'mendayung-perahu'
   | 'memotret' | 'menelepon' | 'menangis' | 'terkejut-mundur' | 'jinjit'
@@ -55,9 +55,9 @@ export type SpecAction =
   | 'merayap-dinding' | 'merayap-langit-langit';
 export const SPEC_ACTIONS: SpecAction[] = [
   'jalan', 'lari', 'berhenti-mendadak', 'duduk', 'berdiri-dari-duduk',
-  'jongkok', 'menoleh-kiri', 'menoleh-kanan', 'menoleh-belakang',
+  'jongkok', 'berdiri-dari-jongkok', 'menoleh-kiri', 'menoleh-kanan', 'menoleh-belakang',
   'mendongak', 'menunduk', 'meraih', 'menggenggam', 'melepas',
-  'menunjuk', 'melambai', 'berdoa', 'membungkuk-hormat', 'jatuh',
+  'menunjuk', 'melambai', 'angkat-lampu', 'diam-bernapas', 'berdoa', 'membungkuk-hormat', 'jatuh',
   'merangkak', 'naik-tangga', 'membuka-pintu', 'menutup-pintu',
   'menggendong', 'mengendarai-motor', 'mengayuh-sepeda', 'mendayung-perahu',
   'memotret', 'menelepon', 'menangis', 'terkejut-mundur', 'jinjit',
@@ -78,10 +78,12 @@ interface ActionResolved {
   nearAnkle?: V; farAnkle?: V; nearRoll: number; farRoll: number;
   rootRot: number; rootDy: number; headScaleX: number;
   walkStrideScale: number; walkLiftScale: number; armSwing: number;
+  /** 0..1 kain bawah terangkat mengikuti lutut (jongkok: betis+kaki terbaca) */
+  clothLift: number;
 }
 const actBase = (): ActionResolved => ({
   angles: {}, hipDy: 0, hipDx: 0, nearRoll: 0, farRoll: 0,
-  rootRot: 0, rootDy: 0, headScaleX: 1, walkStrideScale: 0, walkLiftScale: 1, armSwing: 0,
+  rootRot: 0, rootDy: 0, headScaleX: 1, walkStrideScale: 0, walkLiftScale: 1, armSwing: 0, clothLift: 0,
 });
 
 const resolveAction = (spec: CharacterSpec, st: ActionState, frame: number): ActionResolved => {
@@ -123,20 +125,46 @@ const resolveAction = (spec: CharacterSpec, st: ActionState, frame: number): Act
       r.nearAnkle = {x: lerp(0.34, 0.07, e), y: ank};
       r.farAnkle = {x: lerp(0.26, -0.09, e), y: ank}; break;
     }
-    case 'jongkok':
-      r.hipDy = -0.52 * amp; A.leanDeg = 24;
-      A.nearUpper = 52; A.nearFore = 38; A.farUpper = 44; A.farFore = 32;
-      A.headTiltDeg = -8;
-      r.nearAnkle = {x: 0.16, y: ank}; r.farAnkle = {x: -0.14, y: ank};
-      r.nearRoll = 10; r.farRoll = 10; break;
+    case 'jongkok': {
+      // JONGKOK MANUSIAWI (kritik Paduka 2026-12-20 "jongkok kok gitu"):
+      // kedua kaki rapat di bawah pinggul (bukan selangkah depan-belakang
+      // yang bikin satu lutut naik satu lutut menyentuh tanah), pinggul
+      // turun KE BELAKANG dekat tumit, lutut menekuk ke depan searah jari
+      // kaki, tumit menapak, punggung condong, lengan tersampir di lutut
+      // (lengan atas miring turun ke depan, lengan bawah jatuh ke lutut).
+      // Napas hidup kecil supaya jongkok lama tidak membeku.
+      const breath = Math.sin(t * 1.9) * 0.006;
+      r.hipDy = -0.46 * amp + breath; r.hipDx = -0.09;
+      A.leanDeg = 19 + Math.sin(t * 1.9) * 1.1;
+      A.nearUpper = 60; A.nearFore = -10; A.nearHand = 'open';
+      A.farUpper = 54; A.farFore = -4; A.farHand = 'open';
+      A.headTiltDeg = -13;
+      r.nearAnkle = {x: 0.05, y: ank}; r.farAnkle = {x: -0.03, y: ank};
+      r.nearRoll = 2; r.farRoll = 2; r.clothLift = 1; break;
+    }
+    case 'berdiri-dari-jongkok': {
+      // bangkit dari jongkok dalam satu action ber-progress (jendela waktu
+      // diatur episode, jangan direntangkan sepanjang scene = slow motion)
+      const j = resolveAction(spec, {action: 'jongkok'}, frame);
+      r.hipDy = j.hipDy * (1 - e); r.hipDx = j.hipDx * (1 - e);
+      r.clothLift = 1 - e;
+      A.leanDeg = lerp(19, 0, e);
+      A.nearUpper = lerp(60, 17, e); A.nearFore = lerp(-10, 22, e);
+      A.farUpper = lerp(54, -7, e); A.farFore = lerp(-4, -2, e);
+      A.nearHand = 'open'; A.farHand = 'free';
+      A.headTiltDeg = lerp(-13, 0, e);
+      r.nearAnkle = {x: lerp(0.05, 0.07, e), y: ank};
+      r.farAnkle = {x: lerp(-0.03, -0.09, e), y: ank};
+      r.nearRoll = lerp(2, 0, e); r.farRoll = lerp(2, 0, e); break;
+    }
     case 'menoleh-kiri':
       A.headTiltDeg = 4 * e; r.headScaleX = lerp(1, 0.45, e); A.leanDeg = -3 * e; break;
     case 'menoleh-kanan':
       A.headTiltDeg = -4 * e; r.headScaleX = lerp(1, 1.12, e); A.leanDeg = 4 * e;
-      A.nearUpper = 30 * e; break;
+      A.nearUpper = lerp(17, 30, e); A.nearFore = lerp(22, 30, e); break;
     case 'menoleh-belakang':
       A.headTiltDeg = 6 * e; r.headScaleX = lerp(1, -0.88, e); A.leanDeg = -6 * e;
-      A.nearUpper = -26 * e; A.farUpper = 22 * e; break;
+      A.nearUpper = lerp(17, -26, e); A.nearFore = lerp(22, -18, e); A.farUpper = lerp(-7, 22, e); A.farFore = lerp(-2, 26, e); break;
     case 'mendongak':
       A.headTiltDeg = -26 * e * amp; A.leanDeg = -5 * e;
       A.nearUpper = 24 * e; A.farUpper = 16 * e; break;
@@ -164,6 +192,24 @@ const resolveAction = (spec: CharacterSpec, st: ActionState, frame: number): Act
       A.nearUpper = 148; A.nearFore = 158 + w; A.nearHand = 'open';
       A.headTiltDeg = -5; A.leanDeg = -3; break;
     }
+    case 'angkat-lampu':
+      // angkat lampu tinggi lalu TAHAN (bukan melambai berulang):
+      // progress 0 lengan bawah -> 1 tangan tinggi di atas kepala
+      A.nearUpper = lerp(24, 152, e); A.nearFore = lerp(30, 162, e);
+      A.nearHand = 'grip'; A.farUpper = lerp(-14, -20, e); A.farFore = lerp(-6, -12, e);
+      A.leanDeg = lerp(3, -4, e); A.headTiltDeg = lerp(2, -14, e);
+      r.hipDx = lerp(0, -0.03, e);
+      r.nearAnkle = {x: lerp(0.07, 0.16, e), y: ank};
+      r.farAnkle = {x: lerp(-0.09, -0.18, e), y: ank}; break;
+    case 'diam-bernapas':
+      // diam hidup: napas + goyang sangat kecil, tempo manusiawi.
+      // Dipakai sesudah aksi selesai supaya tokoh tidak membeku dan
+      // aksi tidak perlu direntangkan sepanjang scene (slow motion).
+      A.leanDeg = Math.sin(t * 1.6) * 1.2;
+      A.nearUpper = 17 + Math.sin(t * 1.6) * 2; A.nearFore = 22 + Math.sin(t * 1.6 + 0.4) * 2;
+      A.farUpper = -7 + Math.cos(t * 1.6) * 2; A.farFore = -2 + Math.cos(t * 1.6 + 0.4) * 2;
+      A.headTiltDeg = Math.sin(t * 0.7) * 2.5;
+      r.hipDy = Math.sin(t * 1.6) * 0.005; break;
     case 'berdoa':
       A.nearUpper = 30; A.nearFore = 126; A.farUpper = 22; A.farFore = 120;
       A.nearHand = 'open'; A.farHand = 'open';
@@ -333,7 +379,7 @@ export interface Skeleton {
   nearHip: V; farHip: V; nearKnee: V; farKnee: V; nearAnkle: V; farAnkle: V;
   nearRoll: number; farRoll: number;
   angles: PoseAngles;
-  rootRot: number; rootDy: number; headScaleX: number;
+  rootRot: number; rootDy: number; headScaleX: number; clothLift: number;
 }
 
 export const computeSkeleton = (
@@ -404,7 +450,7 @@ export const computeSkeleton = (
     nearHip, farHip, nearKnee: kneeOf(nearHip, nearAnkle), farKnee: kneeOf(farHip, farAnkle),
     nearAnkle, farAnkle, nearRoll, farRoll, angles,
     rootRot: act?.rootRot ?? 0, rootDy: act?.rootDy ?? 0,
-    headScaleX: act?.headScaleX ?? 1,
+    headScaleX: act?.headScaleX ?? 1, clothLift: act?.clothLift ?? 0,
   };
 };
 
@@ -433,7 +479,7 @@ export const blendSkeleton = (a: Skeleton, b: Skeleton, t: number): Skeleton => 
       headTiltDeg: la(a.angles.headTiltDeg, b.angles.headTiltDeg),
     },
     rootRot: la(a.rootRot, b.rootRot), rootDy: la(a.rootDy, b.rootDy),
-    headScaleX: la(a.headScaleX, b.headScaleX),
+    headScaleX: la(a.headScaleX, b.headScaleX), clothLift: la(a.clothLift, b.clothLift),
   };
 };
 
@@ -573,11 +619,12 @@ export const SpecFigure: React.FC<{
     'Z',
   ].join(' ');
   // kain bawah: ikut paha/lutut — hem dari titik lutut->pergelangan kedua kaki
-  const hemFrac = clamp01((spec.ankleM + spec.shinM - (spec.hemHeightM + 0.03)) / spec.shinM);
+  const hemFracBase = clamp01((spec.ankleM + spec.shinM - (spec.hemHeightM + 0.03)) / spec.shinM);
+  const hemFrac = lerp(hemFracBase, 0.12, sk.clothLift);
   const hemPt = (knee: V, ankle: V, dx: number): V =>
     ({x: lerp(knee.x, ankle.x, hemFrac) + dx, y: lerp(knee.y, ankle.y, hemFrac)});
-  const backHem = hemPt(sk.farKnee, sk.farAnkle, -0.075);
-  const frontHem = hemPt(sk.nearKnee, sk.nearAnkle, 0.075);
+  const backHem = hemPt(sk.farKnee, sk.farAnkle, lerp(-0.075, -0.03, sk.clothLift));
+  const frontHem = hemPt(sk.nearKnee, sk.nearAnkle, lerp(0.075, 0.03, sk.clothLift));
   const midHem: V = {x: (backHem.x + frontHem.x) / 2, y: Math.min(backHem.y, frontHem.y) - 0.012};
   const backSide: V = {x: lerp(sk.farHip.x, sk.farKnee.x, 0.55) - 0.085, y: lerp(sk.farHip.y, sk.farKnee.y, 0.55)};
   const frontSide: V = {x: lerp(sk.nearHip.x, sk.nearKnee.x, 0.55) + 0.085, y: lerp(sk.nearHip.y, sk.nearKnee.y, 0.55)};
