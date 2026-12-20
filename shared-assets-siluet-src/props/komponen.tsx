@@ -1246,7 +1246,7 @@ export const Sandal: React.FC<XY & {sepasang?: boolean; miring?: number}> =
 export const Jemuran: React.FC<XY & {wM?: number; kain?: number}> =
 ({x, y = GROUND, s = 1, frame = 0, flip, wM = 3.2, kain = 3}) => {
   const W = wM * PPM, H = 1.75 * PPM, t = frame / 30;
-  const cols = ['#232a52', '#2c3468', '#1c2247', '#333c78'];
+  const cols = ['#141a38', '#1a2044', '#11162f', '#1e2549'];
   return (
     <g transform={wrap(x, y, s, flip)}>
       {shadow(W * 0.52)}
@@ -1262,7 +1262,7 @@ export const Jemuran: React.FC<XY & {wM?: number; kain?: number}> =
         const px = fx * W;
         const py = -H + 14 + (0.34 * PPM - 14) * (1 - Math.pow(fx * 2, 2)) * 0.92;
         const sway = Math.sin(t * 1.4 + i * 2.1) * 9;
-        const kw = 0.52 * PPM, kh = (0.72 + (i % 2) * 0.24) * PPM;
+        const kw = 0.44 * PPM, kh = (0.72 + (i % 2) * 0.24) * PPM;
         return (
           <path key={i} fill={cols[i % cols.length]}
             d={`M${px - kw / 2} ${py} L${px + kw / 2} ${py}
