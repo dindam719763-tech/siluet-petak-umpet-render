@@ -1,0 +1,464 @@
+{
+ "title": "JANGAN SEMBUNYI SAAT MAGRIB",
+ "region": "Halaman Beringin",
+ "handle": "@siluetmalamstories",
+ "hook": "Jangan sembunyi saat magrib tiba",
+ "audio": "mix.wav",
+ "scenes": [
+  {
+   "background": "kebun-pohon",
+   "camera": "kamera-masuk",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "magrib",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 200,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "jalan",
+     "specAction": "jongkok",
+     "actionFrom": "lari",
+     "actionBlend": 0,
+     "actionBlendEnd": 1,
+     "xEnd": 560
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 14.442
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "magrib",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 600,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "jongkok",
+     "flip": true
+    },
+    {
+     "spec": "pak-darma",
+     "x": 140,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "jalan",
+     "specAction": "jalan",
+     "xEnd": 330
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    }
+   ],
+   "threats": [],
+   "durationSec": 15.387
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 600,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "jinjit",
+     "actionFrom": "jongkok",
+     "actionBlend": 0,
+     "actionBlendEnd": 1,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 9.623
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "kamera-keluar",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 560,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "jalan",
+     "specAction": "jalan",
+     "flip": true,
+     "xEnd": 300
+    },
+    {
+     "spec": "laras",
+     "x": 640,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "shadow": "hilang",
+     "pose": "berdiri",
+     "specAction": "jongkok",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 720,
+     "y": 1620,
+     "s": 0.66,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 10.419
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 300,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "menoleh-kanan"
+    },
+    {
+     "spec": "pak-darma",
+     "x": 560,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "memanggil",
+     "specAction": "melambai"
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 840,
+     "y": 1620,
+     "s": 0.6,
+     "state": {
+      "hM": 7.2
+     }
+    },
+    {
+     "id": "lantern",
+     "x": 0,
+     "s": 0.95,
+     "attach": "tangan-dekat",
+     "attachTo": 1
+    }
+   ],
+   "threats": [],
+   "durationSec": 7.843
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "push-in",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 330,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "berdiri",
+     "specAction": "terkejut-mundur",
+     "xEnd": 260
+    },
+    {
+     "spec": "laras",
+     "x": 660,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "shadow": "hilang",
+     "pose": "berdiri",
+     "specAction": "berdiri-dari-duduk",
+     "actionFrom": "jongkok",
+     "actionBlend": 0,
+     "actionBlendEnd": 1,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "beringin",
+     "x": 780,
+     "y": 1620,
+     "s": 0.62,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 5.113
+  },
+  {
+   "background": "kebun-pohon",
+   "camera": "tracking",
+   "cameraOptions": {
+    "focusX": 50,
+    "focusY": 66
+   },
+   "bgOptions": {
+    "waktu": "malam",
+    "pohonUtama": "tanpa",
+    "vegetasi": "tanpa",
+    "pagar": "tanpa",
+    "lit": 0
+   },
+   "characters": [
+    {
+     "spec": "laras",
+     "x": 700,
+     "y": 1620,
+     "cameraScale": 1.28,
+     "pose": "jalan",
+     "specAction": "lari",
+     "flip": true,
+     "xEnd": 330
+    },
+    {
+     "spec": "laras",
+     "x": 880,
+     "y": 1620,
+     "cameraScale": 1.0,
+     "shadow": "hilang",
+     "pose": "berdiri",
+     "specAction": "jongkok",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "rumah-kampung",
+     "x": 270,
+     "y": 1620,
+     "s": 0.6,
+     "state": {
+      "wM": 5.2,
+      "lit": true,
+      "atap": "limasan",
+      "dinding": "papan",
+      "panggung": 0.9
+     }
+    },
+    {
+     "id": "beringin",
+     "x": 900,
+     "y": 1620,
+     "s": 0.5,
+     "state": {
+      "hM": 7.2
+     }
+    }
+   ],
+   "threats": [],
+   "durationSec": 15.37
+  }
+ ],
+ "subtitles": [
+  {
+   "speaker": "NARATOR",
+   "text": "Jangan sembunyi saat magrib tiba.",
+   "fromSec": 0.0,
+   "durationSec": 3.84
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Magrib itu, Laras main petak umpet di halaman rumahnya.",
+   "fromSec": 3.84,
+   "durationSec": 5.628
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Ia berlari, lalu bersembunyi di balik beringin besar.",
+   "fromSec": 9.468,
+   "durationSec": 4.974
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Dari balik pohon, suara mulai menghitung. Satu... dua... tiga.",
+   "fromSec": 14.442,
+   "durationSec": 6.854
+  },
+  {
+   "speaker": "PAK DARMA",
+   "text": "Laras, pulang. Sudah magrib, Nak.",
+   "fromSec": 21.296,
+   "durationSec": 3.339
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Tapi Laras tetap jongkok. Ia takut ketahuan.",
+   "fromSec": 24.635,
+   "durationSec": 5.194
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Hitungan berhenti. Tidak ada yang datang mencarinya.",
+   "fromSec": 29.829,
+   "durationSec": 5.232
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Laras berdiri pelan, lalu mengintip keluar.",
+   "fromSec": 35.061,
+   "durationSec": 4.391
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Halaman kosong. Teman-temannya sudah pulang semua.",
+   "fromSec": 39.452,
+   "durationSec": 5.204
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Di tempat ia bersembunyi, seseorang masih berjongkok.",
+   "fromSec": 44.656,
+   "durationSec": 5.215
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Pak Darma mengangkat lampunya tinggi-tinggi.",
+   "fromSec": 49.871,
+   "durationSec": 3.995
+  },
+  {
+   "speaker": "PAK DARMA",
+   "text": "Jangan dijawab kalau ia memanggil namamu.",
+   "fromSec": 53.866,
+   "durationSec": 3.848
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Sosok itu berdiri. Wajahnya wajah Laras sendiri.",
+   "fromSec": 57.714,
+   "durationSec": 5.113
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Laras berlari pulang, tidak berani menoleh.",
+   "fromSec": 62.827,
+   "durationSec": 4.902
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Sampai di pintu, bayangannya tertinggal di bawah beringin.",
+   "fromSec": 67.729,
+   "durationSec": 5.487
+  },
+  {
+   "speaker": "NARATOR",
+   "text": "Kirim ke keluarga yang anaknya suka main saat magrib.",
+   "fromSec": 73.216,
+   "durationSec": 4.981
+  }
+ ]
+}
