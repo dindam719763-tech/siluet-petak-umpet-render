@@ -171,7 +171,7 @@
     },
     {
      "spec": "laras",
-     "x": 640,
+     "x": 705,
      "y": 1620,
      "cameraScale": 1.28,
      "shadow": "hilang",
@@ -280,7 +280,7 @@
      "pose": "berdiri",
      "specAction": "berdiri-dari-duduk",
      "actionFrom": "jongkok",
-     "actionBlend": 0,
+     "actionBlend": 0.45,
      "actionBlendEnd": 1,
      "flip": true
     }
@@ -340,7 +340,7 @@
      "id": "rumah-kampung",
      "x": 270,
      "y": 1620,
-     "s": 0.6,
+     "s": 0.52,
      "state": {
       "wM": 5.2,
       "lit": true,
